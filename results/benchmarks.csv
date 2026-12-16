@@ -1,0 +1,51 @@
+op,shape,impl,baseline,base_ms,ms,speedup,gbps,tflops
+layernorm,4096x768,cuda,F.layer_norm,0.0282,0.0274,1.0280,459.3645,
+layernorm,4096x768,triton,F.layer_norm,0.0282,0.0272,1.0365,463.1519,
+add_rmsnorm,4096x768,cuda,eager,0.2852,0.0493,5.7883,510.6701,
+add_rmsnorm,4096x768,triton,eager,0.2852,0.0484,5.8955,520.1270,
+layernorm,4096x4096,cuda,F.layer_norm,0.1747,0.1223,1.4286,548.7054,
+layernorm,4096x4096,triton,F.layer_norm,0.1747,0.1220,1.4319,550.0005,
+add_rmsnorm,4096x4096,cuda,eager,1.4051,0.2423,5.7989,553.9229,
+add_rmsnorm,4096x4096,triton,eager,1.4051,0.2420,5.8065,554.6554,
+layernorm,16384x4096,cuda,F.layer_norm,0.7012,0.4751,1.4760,565.0416,
+layernorm,16384x4096,triton,F.layer_norm,0.7012,0.4737,1.4803,566.6638,
+add_rmsnorm,16384x4096,cuda,eager,5.4892,0.9547,5.7497,562.3522,
+add_rmsnorm,16384x4096,triton,eager,5.4892,0.9525,5.7627,563.6180,
+layernorm,8192x8192,cuda,F.layer_norm,0.7130,0.4754,1.4998,564.6613,
+layernorm,8192x8192,triton,F.layer_norm,0.7130,0.4772,1.4941,562.5408,
+add_rmsnorm,8192x8192,cuda,eager,5.4744,0.9609,5.6973,558.7284,
+add_rmsnorm,8192x8192,triton,eager,5.4744,0.9634,5.6826,557.2900,
+layernorm,32768x1024,cuda,F.layer_norm,0.2991,0.2405,1.2436,557.9758,
+layernorm,32768x1024,triton,F.layer_norm,0.2991,0.2402,1.2456,558.8679,
+add_rmsnorm,32768x1024,cuda,eager,2.7589,0.4790,5.7598,560.4174,
+add_rmsnorm,32768x1024,triton,eager,2.7589,0.4786,5.7650,560.9233,
+attention,4x16x1024x64,cuda_softmax,eager,3.4964,1.0903,3.2070,,15.7576
+attention,4x16x1024x64,triton_flash,eager,3.4964,0.1987,17.6005,,86.4805
+attention,4x16x1024x64,torch_sdpa (ref),eager,3.4964,0.2024,17.2722,,84.8674
+attention,2x16x2048x64,cuda_softmax,eager,6.8866,2.0890,3.2966,,16.4483
+attention,2x16x2048x64,triton_flash,eager,6.8866,0.3822,18.0178,,89.8980
+attention,2x16x2048x64,torch_sdpa (ref),eager,6.8866,0.3858,17.8504,,89.0629
+attention,2x16x2048x128,cuda_softmax,eager,7.0008,2.2116,3.1655,,31.0725
+attention,2x16x2048x128,triton_flash,eager,7.0008,0.7810,8.9639,,87.9900
+attention,2x16x2048x128,torch_sdpa (ref),eager,7.0008,0.7420,9.4346,,92.6099
+attention,1x16x4096x64,cuda_softmax,eager,13.5657,4.1188,3.2936,,16.6843
+attention,1x16x4096x64,triton_flash,eager,13.5657,0.7509,18.0649,,91.5108
+attention,1x16x4096x64,torch_sdpa (ref),eager,13.5657,0.7582,17.8926,,90.6379
+attention,1x16x4096x128,cuda_softmax,eager,13.8099,4.3812,3.1521,,31.3702
+attention,1x16x4096x128,triton_flash,eager,13.8099,1.5420,8.9561,,89.1331
+attention,1x16x4096x128,torch_sdpa (ref),eager,13.8099,1.4694,9.3981,,93.5315
+attention_causal,4x16x1024x64,cuda_softmax,eager,4.4644,1.0888,4.1001,,7.8891
+attention_causal,4x16x1024x64,triton_flash,eager,4.4644,0.1347,33.1538,,63.7917
+attention_causal,4x16x1024x64,torch_sdpa (ref),eager,4.4644,0.1604,27.8354,,53.5586
+attention_causal,2x16x2048x64,cuda_softmax,eager,9.0539,2.0903,4.3313,,8.2187
+attention_causal,2x16x2048x64,triton_flash,eager,9.0539,0.2480,36.5100,,69.2781
+attention_causal,2x16x2048x64,torch_sdpa (ref),eager,9.0539,0.2467,36.7066,,69.6511
+attention_causal,2x16x2048x128,cuda_softmax,eager,9.1718,2.1992,4.1706,,15.6240
+attention_causal,2x16x2048x128,triton_flash,eager,9.1718,0.4669,19.6435,,73.5893
+attention_causal,2x16x2048x128,torch_sdpa (ref),eager,9.1718,0.4158,22.0560,,82.6273
+attention_causal,1x16x4096x64,cuda_softmax,eager,17.8829,4.1102,4.3508,,8.3596
+attention_causal,1x16x4096x64,triton_flash,eager,17.8829,0.4768,37.5086,,72.0680
+attention_causal,1x16x4096x64,torch_sdpa (ref),eager,17.8829,0.4460,40.0933,,77.0342
+attention_causal,1x16x4096x128,cuda_softmax,eager,18.1562,4.3757,4.1493,,15.7046
+attention_causal,1x16x4096x128,triton_flash,eager,18.1562,0.8799,20.6339,,78.0974
+attention_causal,1x16x4096x128,torch_sdpa (ref),eager,18.1562,0.7999,22.6970,,85.9062
